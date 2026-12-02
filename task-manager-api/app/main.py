@@ -23,3 +23,13 @@ def get_db():
 @app.get("/")
 def home():
     return {"message": "Welcome to Task Management API"}
+
+
+
+# CREATE TASK
+@app.post("/tasks")
+def create_task(
+    task: schemas.TaskCreate,
+    db: Session = Depends(get_db)
+):
+    return crud.create_task(db=db, task=task)
